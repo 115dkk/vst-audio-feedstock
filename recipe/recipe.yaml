@@ -13,7 +13,7 @@ source:
   sha256: 7f6977404cb0a68a73ace108a0d78623739695b7cecb1032fd31af242528c59d
 
 build:
-  number: 0
+  number: 1
   skip:
     # The worker exists for these four targets only.
     - host_platform not in ["linux-64", "osx-64", "osx-arm64", "win-64"]
@@ -26,10 +26,18 @@ build:
 
 requirements:
   build:
-    - if: build_platform != target_platform
+    # cross-python needs the build Python to be the host Python. The abi3 host
+    # is pinned to python_min, which the variant does not carry as `python`.
+    - if: build_platform != target_platform and is_abi3
+      then:
+        - python ${{ python_min }}.*
+        - cross-python_${{ target_platform }} ${{ python_min }}.*
+    - if: build_platform != target_platform and not is_abi3
       then:
         - python
         - cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then:
         - maturin >=1.16,<2
     - ${{ compiler('c') }}
     - ${{ stdlib('c') }}
