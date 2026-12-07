@@ -13,7 +13,7 @@ source:
   sha256: 7f6977404cb0a68a73ace108a0d78623739695b7cecb1032fd31af242528c59d
 
 build:
-  number: 0
+  number: 1
   skip:
     # The worker exists for these four targets only.
     - host_platform not in ["linux-64", "osx-64", "osx-arm64", "win-64"]
